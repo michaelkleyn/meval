@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { GLTF, GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
+import { Font, FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
 import gsap from 'gsap'
 import Quiz from './Quiz'
 
@@ -54,7 +54,8 @@ export default function MagicEightBall() {
   }
 
   useEffect(() => {
-    if (!mountRef.current) return
+    const currentMount = mountRef.current
+    if (!currentMount) return
 
     let scene: THREE.Scene
     let camera: THREE.PerspectiveCamera
@@ -64,7 +65,7 @@ export default function MagicEightBall() {
     let ambientLight: THREE.AmbientLight
     let pointLight: THREE.PointLight
 
-    const loadModel = (url: string): Promise<any> => {
+    const loadModel = (url: string): Promise<GLTF> => {
       return new Promise((resolve, reject) => {
         new GLTFLoader().load(url, resolve, undefined, reject)
       })
@@ -99,7 +100,7 @@ export default function MagicEightBall() {
       })
       renderer.setPixelRatio(window.devicePixelRatio)
       renderer.setSize(window.innerWidth, window.innerHeight)
-      mountRef.current?.appendChild(renderer.domElement)
+      currentMount.appendChild(renderer.domElement)
     }
 
     const addControls = () => {
@@ -145,7 +146,7 @@ export default function MagicEightBall() {
       
       // Create text geometry with no depth for 2D appearance
       const textGeometry = new TextGeometry('MEVAL', {
-        font: font as any,
+        font: font as Font,
         size: textSize,  // Responsive size
         depth: 0,  // No depth for 2D text
         curveSegments: 12,
@@ -341,19 +342,18 @@ export default function MagicEightBall() {
         delay: 7  // Start after initial animations
       })
       
-      const rotateBall = () => {
-        gsap.to(ball.rotation, {
-          ease: "Power1.inOut",
-          delay: 1,
-          duration: 3,
-          z: `+=${THREE.MathUtils.degToRad(180)}`,
-          onComplete() {
-            rotateBall()
-          }
-        })
-      }
-      
-      // Uncomment to enable continuous rotation
+      // Continuous rotation function (currently disabled)
+      // const rotateBall = () => {
+      //   gsap.to(ball.rotation, {
+      //     ease: "Power1.inOut",
+      //     delay: 1,
+      //     duration: 3,
+      //     z: `+=${THREE.MathUtils.degToRad(180)}`,
+      //     onComplete() {
+      //       rotateBall()
+      //     }
+      //   })
+      // }
       // rotateBall()
     }
 
@@ -398,8 +398,8 @@ export default function MagicEightBall() {
     return () => {
       window.removeEventListener('resize', resize)
       if (frame) cancelAnimationFrame(frame)
-      if (mountRef.current && renderer) {
-        mountRef.current.removeChild(renderer.domElement)
+      if (currentMount && renderer) {
+        currentMount.removeChild(renderer.domElement)
       }
       renderer?.dispose()
     }
