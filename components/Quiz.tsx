@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 interface Question {
   id: number
@@ -45,6 +45,16 @@ export default function Quiz({ onComplete }: QuizProps) {
   const currentQuestion = questions[currentQuestionIndex]
   const isLastQuestion = currentQuestionIndex === questions.length - 1
 
+  const handleNextQuestion = useCallback(() => {
+    if (isLastQuestion) {
+      onComplete(answers)
+    } else {
+      setCurrentQuestionIndex(prev => prev + 1)
+      setTimeLeft(100)
+      setSelectedAnswer(null)
+    }
+  }, [isLastQuestion, onComplete, answers])
+
   // Timer effect
   useEffect(() => {
     const timer = setInterval(() => {
@@ -58,7 +68,7 @@ export default function Quiz({ onComplete }: QuizProps) {
     }, 100)
 
     return () => clearInterval(timer)
-  }, [currentQuestionIndex])
+  }, [currentQuestionIndex, handleNextQuestion])
 
   const handleAnswerSelect = (answerIndex: number) => {
     setSelectedAnswer(answerIndex)
@@ -69,16 +79,6 @@ export default function Quiz({ onComplete }: QuizProps) {
     setTimeout(() => {
       handleNextQuestion()
     }, 300)
-  }
-
-  const handleNextQuestion = () => {
-    if (isLastQuestion) {
-      onComplete(answers)
-    } else {
-      setCurrentQuestionIndex(prev => prev + 1)
-      setTimeLeft(100)
-      setSelectedAnswer(null)
-    }
   }
 
   return (

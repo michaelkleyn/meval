@@ -297,14 +297,14 @@ export default function MagicEightBall() {
       
       // Move text behind and scale it as we zoom
       timeline.to(mevalText.position, {
-        duration: 2,
+        duration: 3,
         z: -1.5,  // Move behind the ball
         y: 1.5,   // Keep it higher up
         ease: "power2.inOut"
       }, 1.5)
       
       timeline.to(mevalText.scale, {
-        duration: 2,
+        duration: 3,
         x: 1.5,
         y: 1.5,
         z: 1.5,
