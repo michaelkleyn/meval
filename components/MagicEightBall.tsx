@@ -202,7 +202,7 @@ export default function MagicEightBall() {
       envMap.mapping = THREE.EquirectangularReflectionMapping
       
       const ball = model.scene
-      const die = ball.children[7]
+      const die = ball.children[7] as THREE.Mesh
       
       die.position.y = -0.625
       
@@ -211,9 +211,10 @@ export default function MagicEightBall() {
       die.rotation.y = THREE.MathUtils.degToRad(Math.random() * 360)
       die.rotation.z = THREE.MathUtils.degToRad(Math.random() * 360)
       
-      const window = ball.children[4]
+      const window = ball.children[4] as THREE.Mesh
       
-      ball.children[0].material = new THREE.MeshStandardMaterial({
+      const mesh0 = ball.children[0] as THREE.Mesh
+      mesh0.material = new THREE.MeshStandardMaterial({
         fog: false,
         envMap: envMap,
         envMapIntensity: 0.1,
@@ -222,7 +223,8 @@ export default function MagicEightBall() {
         side: THREE.DoubleSide
       })
       
-      ball.children[1].material = new THREE.MeshStandardMaterial({
+      const mesh1 = ball.children[1] as THREE.Mesh
+      mesh1.material = new THREE.MeshStandardMaterial({
         color: 0x000000,
         fog: false,
         envMap: envMap,
@@ -264,10 +266,14 @@ export default function MagicEightBall() {
         side: THREE.DoubleSide
       })
       
-      ball.children[6].material = flatBlackMaterial
-      ball.children[2].material = shinyBlackMaterial
-      ball.children[3].material = shinyBlackMaterial
-      ball.children[5].material = shinyBlackMaterial
+      const mesh6 = ball.children[6] as THREE.Mesh
+      mesh6.material = flatBlackMaterial
+      const mesh2 = ball.children[2] as THREE.Mesh
+      mesh2.material = shinyBlackMaterial
+      const mesh3 = ball.children[3] as THREE.Mesh
+      mesh3.material = shinyBlackMaterial
+      const mesh5 = ball.children[5] as THREE.Mesh
+      mesh5.material = shinyBlackMaterial
       
       ball.rotation.x = THREE.MathUtils.degToRad(-90)
       ball.rotation.z = THREE.MathUtils.degToRad(180)
