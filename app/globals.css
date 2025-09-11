@@ -10,6 +10,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-funnel-sans: var(--font-funnel-sans);
+  --font-jacquard-12: var(--font-jacquard-12);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +25,40 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Font Palette Classes */
+.font-funnel-light {
+  font-family: var(--font-funnel-sans), sans-serif;
+  font-weight: 300;
+}
+
+.font-funnel-regular {
+  font-family: var(--font-funnel-sans), sans-serif;
+  font-weight: 400;
+}
+
+.font-funnel-medium {
+  font-family: var(--font-funnel-sans), sans-serif;
+  font-weight: 500;
+}
+
+.font-funnel-semibold {
+  font-family: var(--font-funnel-sans), sans-serif;
+  font-weight: 600;
+}
+
+.font-funnel-bold {
+  font-family: var(--font-funnel-sans), sans-serif;
+  font-weight: 700;
+}
+
+.font-funnel-extrabold {
+  font-family: var(--font-funnel-sans), sans-serif;
+  font-weight: 800;
+}
+
+.font-jacquard {
+  font-family: var(--font-jacquard-12), system-ui;
+  font-weight: 400;
 }
